@@ -293,6 +293,25 @@
     word-break: break-all;
   }
   .contact-link-white:hover { text-decoration: underline; }
+  .x-handle-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: rgba(255,255,255,0.95);
+    background: rgba(0,0,0,0.25);
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+    transition: background 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .x-handle-link:hover {
+    background: rgba(0,0,0,0.5);
+    text-decoration: none;
+  }
   /* Tooltip */
   #tooltip {
     position: fixed;
@@ -1573,46 +1592,46 @@
 
 <script>
 const governorsData = {
-  "Abia":{"name":"Alex Otti","party":"LP"},
-  "Adamawa":{"name":"Ahmadu Umaru Fintiri","party":"APC"},
-  "Akwa Ibom":{"name":"Umo Eno","party":"APC"},
-  "AkwaIbom":{"name":"Umo Eno","party":"APC"},
-  "Anambra":{"name":"Charles Chukwuma Soludo","party":"APGA"},
-  "Bauchi":{"name":"Bala Mohammed","party":"PDP"},
-  "Bayelsa":{"name":"Douye Diri","party":"APC"},
-  "Benue":{"name":"Hyacinth Iormem Alia","party":"APC"},
-  "Borno":{"name":"Babagana Umara Zulum","party":"APC"},
-  "Cross River":{"name":"Bassey Edet Otu","party":"APC"},
-  "CrossRiver":{"name":"Bassey Edet Otu","party":"APC"},
-  "Delta":{"name":"Sheriff Oborevwori","party":"APC"},
-  "Ebonyi":{"name":"Francis Ogbonna Nwifuru","party":"APC"},
-  "Edo":{"name":"Monday Okpebholo","party":"APC"},
-  "Ekiti":{"name":"Biodun Abayomi Oyebanji","party":"APC"},
-  "Enugu":{"name":"Peter Ndubuisi Mbah","party":"APC"},
-  "Federal Capital Territory":{"name":"Nyesom Wike (FCT Minister)","party":"PDP"},
-  "FederalCapitalTerritory":{"name":"Nyesom Wike (FCT Minister)","party":"PDP"},
-  "Gombe":{"name":"Muhammad Inuwa Yahaya","party":"APC"},
-  "Imo":{"name":"Hope Uzodimma","party":"APC"},
-  "Jigawa":{"name":"Umar Namadi","party":"APC"},
-  "Kaduna":{"name":"Uba Sani","party":"APC"},
-  "Kano":{"name":"Abba Kabir Yusuf","party":"APC"},
-  "Katsina":{"name":"Dikko Umaru Radda","party":"APC"},
-  "Kebbi":{"name":"Nasir Idris","party":"APC"},
-  "Kogi":{"name":"Ahmed Usman Ododo","party":"APC"},
-  "Kwara":{"name":"AbdulRahman AbdulRazaq","party":"APC"},
-  "Lagos":{"name":"Babajide Sanwo-Olu","party":"APC"},
-  "Nasarawa":{"name":"Abdullahi Sule","party":"APC"},
-  "Niger":{"name":"Mohammed Umaru Bago","party":"APC"},
-  "Ogun":{"name":"Dapo Abiodun","party":"APC"},
-  "Ondo":{"name":"Lucky Orimisan Aiyedatiwa","party":"APC"},
-  "Osun":{"name":"Ademola Adeleke","party":"Accord"},
-  "Oyo":{"name":"Seyi Makinde","party":"PDP"},
-  "Plateau":{"name":"Caleb Manasseh Mutfwang","party":"APC"},
-  "Rivers":{"name":"Siminalayi Fubara","party":"APC"},
-  "Sokoto":{"name":"Ahmad Aliyu","party":"APC"},
-  "Taraba":{"name":"Agbu Kefas","party":"APC"},
-  "Yobe":{"name":"Mai Mala Buni","party":"APC"},
-  "Zamfara":{"name":"Dauda Lawal","party":"APC"}
+  "Abia":{"name":"Alex Otti","party":"LP","x":"alexottigov"},
+  "Adamawa":{"name":"Ahmadu Umaru Fintiri","party":"APC","x":"fintiriaumaru"},
+  "Akwa Ibom":{"name":"Umo Eno","party":"APC","x":"GovUmoEno"},
+  "AkwaIbom":{"name":"Umo Eno","party":"APC","x":"GovUmoEno"},
+  "Anambra":{"name":"Charles Chukwuma Soludo","party":"APGA","x":"ProfSoludo"},
+  "Bauchi":{"name":"Bala Mohammed","party":"PDP","x":"GovernorBala"},
+  "Bayelsa":{"name":"Douye Diri","party":"APC","x":"DouyeDiri"},
+  "Benue":{"name":"Hyacinth Iormem Alia","party":"APC","x":"HyacinthAlia"},
+  "Borno":{"name":"Babagana Umara Zulum","party":"APC","x":"ProfZulum"},
+  "Cross River":{"name":"Bassey Edet Otu","party":"APC","x":"BasseyOtu"},
+  "CrossRiver":{"name":"Bassey Edet Otu","party":"APC","x":"BasseyOtu"},
+  "Delta":{"name":"Sheriff Oborevwori","party":"APC","x":"SheriffObore"},
+  "Ebonyi":{"name":"Francis Ogbonna Nwifuru","party":"APC","x":"FNwifuru"},
+  "Edo":{"name":"Monday Okpebholo","party":"APC","x":"MondayOkpebholo"},
+  "Ekiti":{"name":"Biodun Abayomi Oyebanji","party":"APC","x":"biodunoyebanji"},
+  "Enugu":{"name":"Peter Ndubuisi Mbah","party":"APC","x":"PeterMbah_PDP"},
+  "Federal Capital Territory":{"name":"Nyesom Wike (FCT Minister)","party":"PDP","x":"NyesomWike"},
+  "FederalCapitalTerritory":{"name":"Nyesom Wike (FCT Minister)","party":"PDP","x":"NyesomWike"},
+  "Gombe":{"name":"Muhammad Inuwa Yahaya","party":"APC","x":"GovInuwaYahaya"},
+  "Imo":{"name":"Hope Uzodimma","party":"APC","x":"HopeUzodinma"},
+  "Jigawa":{"name":"Umar Namadi","party":"APC","x":"UmarNamadi"},
+  "Kaduna":{"name":"Uba Sani","party":"APC","x":"UbaSani"},
+  "Kano":{"name":"Abba Kabir Yusuf","party":"APC","x":"AbbaKabir_Yusuf"},
+  "Katsina":{"name":"Dikko Umaru Radda","party":"APC","x":"DikkoRadda"},
+  "Kebbi":{"name":"Nasir Idris","party":"APC","x":"NasirIdrisKebbi"},
+  "Kogi":{"name":"Ahmed Usman Ododo","party":"APC","x":"OdodoAhmed"},
+  "Kwara":{"name":"AbdulRahman AbdulRazaq","party":"APC","x":"RazaqAbdulrahman"},
+  "Lagos":{"name":"Babajide Sanwo-Olu","party":"APC","x":"jidesanwoolu"},
+  "Nasarawa":{"name":"Abdullahi Sule","party":"APC","x":"GovAbdullahiSule"},
+  "Niger":{"name":"Mohammed Umaru Bago","party":"APC","x":"HonBago"},
+  "Ogun":{"name":"Dapo Abiodun","party":"APC","x":"dapo_abiodun"},
+  "Ondo":{"name":"Lucky Orimisan Aiyedatiwa","party":"APC","x":"AiyedatiwaLucky"},
+  "Osun":{"name":"Ademola Adeleke","party":"Accord","x":"AAdeleke_01"},
+  "Oyo":{"name":"Seyi Makinde","party":"PDP","x":"seyiamakinde"},
+  "Plateau":{"name":"Caleb Manasseh Mutfwang","party":"APC","x":"CalebMutfwang"},
+  "Rivers":{"name":"Siminalayi Fubara","party":"APC","x":"SimFubara"},
+  "Sokoto":{"name":"Ahmad Aliyu","party":"APC","x":"AhmedAliyuSokoto"},
+  "Taraba":{"name":"Agbu Kefas","party":"APC","x":"AgbuKefas"},
+  "Yobe":{"name":"Mai Mala Buni","party":"APC","x":"MaiMalaBuni"},
+  "Zamfara":{"name":"Dauda Lawal","party":"APC","x":"DaudaLayal"}
 };
 
 const senators=[{name:"Binos Dauda Yaroe",state:"Adamawa",district:"Adamawa South",party:"PDP",phone:"08034050460",email:"bdyaroe@gmail.com"},{name:"Ezenwa Francis Onyewuchi",state:"Imo",district:"Imo East",party:"LP",phone:"08032012132",email:"ezeonyewuchi@gmail.com"},{name:"Orji Uzor Kalu",state:"Abia",district:"Abia-North",party:"APC",phone:"08034000001",email:"OKALU@ORJIKALU.COM"},{name:"Jibrin Isah",state:"Kogi",district:"Kogi East",party:"APC",phone:"08185651909",email:"isahj@ymail.com"},{name:"Michael Opeyemi Bamidele",state:"Ekiti",district:"Ekiti Central",party:"APC",phone:null,email:"amicusng@gmail.com"},{name:"Mohammed Sani Musa",state:"Niger",district:"Niger East",party:"APC",phone:"08033114615",email:"Sani-313@hotmail.com"},{name:"Ashiru Oyelola Yisa",state:"Kwara",district:"Kwara South",party:"APC",phone:"07055221111",email:"ylashiru@gmail.com"},{name:"Barinada Barry Mpigi",state:"Rivers",district:"Rivers South East",party:"PDP",phone:"08037419000",email:"mpigib@yahoo.com"},{name:"Ishaku Elisha Abbo",state:"Adamawa",district:"Adamawa North",party:"APC",phone:"08066285112",email:"Faradugun@gmail.com"},{name:"Enyinnaya Harcourt Abaribe",state:"Abia",district:"Abia-South",party:"APGA",phone:"08033129400",email:"enyiabaribey@yahoo.com"},{name:"Buhari Abdulfatai Omotayo",state:"Oyo",district:"Oyo North",party:"APC",phone:"08037053375",email:"rabab1004@yahoo.com"},{name:"Abba Patrick Moro",state:"Benue",district:"Benue South",party:"PDP",phone:"08068870606",email:"abahmoro@yahoo.com"},{name:"Abdulaziz Abubakar Yari",state:"Zamfara",district:"Zamfara West",party:"APC",phone:"08033412454",email:"yariabdulazeez@gmail.com"},{name:"Francis Adenigba Fadahunsi",state:"Osun",district:"Osun East",party:"PDP",phone:"08052242211",email:"adefadahunsi19@gmail.com"},{name:"Godiya Akwashiki",state:"Nasarawa",district:"Nasarawa North",party:"SDP",phone:"08099321703",email:"godiyaakwashiki123@gmail.com"},{name:"Aliyu Magatakarda Wamakko",state:"Sokoto",district:"Sokoto North",party:"APC",phone:"07033181818",email:"amwamakko@yahoo.com"},{name:"Danjuma Goje Mohammed",state:"Gombe",district:"Gombe Central",party:"APC",phone:"07068686699",email:"mdgoje1@gmail.com"},{name:"Mohammad Adamu Aliero",state:"Kebbi",district:"Kebbi Central",party:"PDP",phone:"07066847000",email:"senatoraliero@yahoo.com"},{name:"Mohammed Ali Ndume",state:"Borno",district:"Borno South",party:"APC",phone:"08109480004",email:"mohammed.ndume@nass.gov.ng"},{name:"Ahmad Ibrahim Lawan",state:"Yobe",district:"Yobe North",party:"APC",phone:"07055090323",email:null},{name:"Ibrahim Barau Jibrin",state:"Kano",district:"Kano-North",party:"APC",phone:null,email:"ibrahim.jibrin@nass.gov.ng"},{name:"Ibrahim Mohammed Bomai",state:"Yobe",district:"Yobe South",party:"APC",phone:null,email:"ibrahim.bomami@nass.gov.ng"},{name:"Mustapha Musa",state:"Yobe",district:"Yobe East",party:"APC",phone:"08027507032",email:"musamustapha95@gmail.com"},{name:"Jarigbe Agom Jarigbe",state:"Cross River",district:"Cross River North",party:"PDP",phone:null,email:"info@nass.gov.ng"},{name:"Yahaya Abubakar Abdullahi",state:"Kebbi",district:"Kebbi North",party:"PDP",phone:null,email:"yahaya.abdullahi@nass.gov.ng"},{name:"Sadiq Suleiman Umar",state:"Kwara",district:"Kwara North",party:"APC",phone:null,email:"sadiq.umar@nass.gov.ng"},{name:"Shuaibu Isa Lau",state:"Taraba",district:"Taraba North",party:"PDP",phone:null,email:"shuaibu.lau@nass.gov.ng"},{name:"Adetokunbo Abiru",state:"Lagos",district:"Lagos-East",party:"APC",phone:null,email:"admin@nass.gov.ng"},{name:"Seriake Henry Dickson",state:"Bayelsa",district:"Bayelsa West",party:"PDP",phone:"08056085520",email:"dickson.seriake01@gmail.com"},{name:"Yau Sahabi Alhaji",state:"Zamfara",district:"Zamfara North",party:"APC",phone:null,email:"info@nass.gov.ng"},{name:"Godswill Obot Akpabio",state:"Akwa Ibom",district:"Akwa Ibom North-West",party:"APC",phone:null,email:"info@nass.gov.ng"},{name:"Kelvin Chukwu",state:"Enugu",district:"Enugu East",party:"LP",phone:null,email:"kelvinchukwu22ng@gmail.com"},{name:"Pam Mwadkon Dachungyang",state:"Plateau",district:"Plateau North",party:"ADP",phone:"08031184804",email:"pamdmdachungyang@yahoo.com"},{name:"Okechukwu Ezea",state:"Enugu",district:"Enugu North",party:"LP",phone:null,email:"okeyezea7@gmail.com"},{name:"Ibrahim Jimoh",state:"Ondo",district:"Ondo South",party:"APC",phone:null,email:"ifizi@cantab.ac.uk"},{name:"Augustine Okwudiri Akobundu",state:"Abia",district:"Abia-Central",party:"PDP",phone:"08033169941",email:"aoakobundu@senatenass.gov.ng"},{name:"Mohammed Tahir Monguno",state:"Borno",district:"Borno North",party:"APC",phone:null,email:"mtmonguno@gmail.com"},{name:"Babangida Hussaini",state:"Jigawa",district:"North West",party:"APC",phone:null,email:"babangidahussaini22@gmail.com"},{name:"Aminu Abbas",state:"Adamawa",district:"Adamawa Central",party:"PDP",phone:null,email:"iyaabbas@gmail.com"},{name:"Williams Eteng Jonah",state:"Cross River",district:"Cross River Central",party:"APC",phone:null,email:"eteng_j@yahoo.com"},{name:"Wasiu Sanni Eshilokun",state:"Lagos",district:"Lagos-Central",party:"APC",phone:null,email:"lagosmayor@yahoo.com"},{name:"Justus Olugbenga Daniel",state:"Ogun",district:"Ogun East",party:"APC",phone:null,email:"JUSTUS.DANIEL@krestalaurel.com"},{name:"Sunday Steve Karimi",state:"Kogi",district:"Kogi West",party:"APC",phone:null,email:"karimisunday@yahoo.com"},{name:"Nasiru Sani Zangon Daura",state:"Katsina",district:"Katsina North",party:"APC",phone:null,email:"nazdaura@yahoo.com"},{name:"Abdul Ningi",state:"Bauchi",district:"Bauchi Central",party:"PDP",phone:null,email:"abdulahmed.ningi@outlook.com"},{name:"Sunday Katung",state:"Kaduna",district:"Kaduna South",party:"PDP",phone:null,email:"SUNNYSIDE1914@GMAIL.COM"},{name:"Benson Agadaga",state:"Bayelsa",district:"Bayelsa East",party:"PDP",phone:null,email:"bensonagadaga@gmail.com"},{name:"Onawo Mohammed Ogoshi",state:"Nasarawa",district:"Nasarawa South",party:"PDP",phone:null,email:"onawom@yahoo.com"},{name:"Kaka Shehu Lawan",state:"Borno",district:"Borno Central",party:"APC",phone:null,email:"kakashehulawan@gmail.com"},{name:"Sani Abubakar Bello",state:"Niger",district:"Niger North",party:"APC",phone:null,email:"abusani1@gmail.com"},{name:"Bassey Aniekan Etim",state:"Akwa Ibom",district:"Akwa Ibom North-East",party:"PDP",phone:null,email:"anigembassey@gmail.com"},{name:"Ned Munir Nwoko",state:"Delta",district:"Delta North",party:"PDP",phone:"08037227010",email:"princenednwoko@yahoo.com"},{name:"Victor Umeh",state:"Anambra",district:"Anambra Central",party:"LP",phone:null,email:"VICTORIMEH1962@YAHOO.COM"},{name:"Anthony Siyako Yaro",state:"Gombe",district:"Gombe South",party:"PDP",phone:null,email:"anthonyyaro1@gmail.com"},{name:"Ipinsagba Emmanuel Olajide",state:"Ondo",district:"Ondo North",party:"APC",phone:null,email:"NEATEX@YAHOO.COM"},{name:"Akpoti-Uduaghan Natasha",state:"Kogi",district:"Kogi Central",party:"PDP",phone:"08033112104",email:"nakpoti@hotmail.com"},{name:"David Jimkuta",state:"Taraba",district:"Taraba South",party:"APC",phone:null,email:"davidjimkuta@gmail.com"},{name:"Ireti Heebah Kingibe",state:"Federal Capital Territory",district:"FCT",party:"LP",phone:null,email:"ikingibe@gmail.com"},{name:"Peter Ndalikali Jiya",state:"Niger",district:"Niger South",party:"PDP",phone:null,email:"JIYAPN@GMAIL.COM"},{name:"Mallam-Madori Ahmed Abdulhamid",state:"Jigawa",district:"North East",party:"APC",phone:null,email:"aannadori@gmail.com"},{name:"Samaila Dahuwa Kaila",state:"Bauchi",district:"Bauchi North",party:"PDP",phone:null,email:"samailadk@gmail.com"},{name:"Umar Shehu Buba",state:"Bauchi",district:"Bauchi South",party:"APC",phone:null,email:"shehububa2015@yahoo.com"},{name:"Ikra Aliyu Bilbis",state:"Zamfara",district:"Zamfara Central",party:"APC",phone:null,email:"ikrabilbis999@gmail.com"},{name:"Lawal Usman",state:"Kaduna",district:"Kaduna Central",party:"PDP",phone:null,email:"mrla300@gmail.com"},{name:"Adeola Solomon Olamilekan",state:"Ogun",district:"Ogun West",party:"APC",phone:null,email:"adeolaolamilekan2005@gmail.com"},{name:"Olalere Oyewumi",state:"Osun",district:"Osun West",party:"PDP",phone:null,email:"ireoyewumi@gmail.com"},{name:"Afolabi Salisu",state:"Ogun",district:"Ogun Central",party:"APC",phone:null,email:"sasworld@yahoo.com"},{name:"Adeniyi Ayodele Adegbonmire",state:"Ondo",district:"Ondo Central",party:"APC",phone:null,email:"niyiadegbonmire@hotmail.com"},{name:"Oluwole Fadeyi Olubiyi",state:"Osun",district:"Osun Central",party:"PDP",phone:null,email:"faneconsulting@gmail.com"},{name:"Ibrahim Dankwambo",state:"Gombe",district:"Gombe North",party:"PDP",phone:null,email:"dankwanbo@yahoo.com"},{name:"Allwell Heacho Onyesoh",state:"Rivers",district:"Rivers East",party:"PDP",phone:"09022737266",email:"Allwell.heacho.onyesoh@gmail.com"},{name:"Manu Haruna",state:"Taraba",district:"Taraba Central",party:"PDP",phone:"08066786179",email:"hmanu97@gmail.com"},{name:"Ahmed Wadada Aliyu",state:"Nasarawa",district:"Nasarawa West",party:"SDP",phone:"08033254856",email:"wadadaahmed@gmail.com"},{name:"Nwachukwu Emmanuel",state:"Anambra",district:"Anambra South",party:"APGA",phone:"08027787001",email:"nuelwatch@yahoo.com"}];
@@ -1703,7 +1722,8 @@ function showState(rawName, displayName) {
       <div class="gov-name">${gov.name}<span class="party-tag ${partyClass(gov.party)}">${gov.party||''}</span></div>
       <div class="gov-meta">
         ${gov.phone ? '📞 <a class="contact-link-white" href="tel:'+gov.phone+'">'+gov.phone+'</a><br>' : ''}
-        ${gov.email ? '✉️ <a class="contact-link-white" href="mailto:'+gov.email+'">'+gov.email+'</a>' : ''}
+        ${gov.email ? '✉️ <a class="contact-link-white" href="mailto:'+gov.email+'">'+gov.email+'</a><br>' : ''}
+        ${gov.x ? '<a class="x-handle-link" href="https://twitter.com/intent/post?text=%40'+gov.x+'" target="_blank" title="Click to mention in a post">𝕏 @'+gov.x+'</a>' : ''}
       </div>
     </div>`;
   } else {
